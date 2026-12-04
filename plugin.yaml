@@ -1,0 +1,7 @@
+name: video-analyze
+version: "2.0.0"
+description: "Routes the built-in video_analyze tool through its own auxiliary.video slot, so video goes to a video-capable model while image vision keeps using auxiliary.vision."
+author: "Yuri Cunha"
+license: "AGPL-3.0-only"
+provides_tools:
+  - video_analyze
