@@ -2,6 +2,16 @@
 
 Route Hermes' video_analyze tool to a dedicated auxiliary.video model instead of the shared image-vision route. This plugin deliberately reuses native video materialization, MIME detection, payload limits and URL safety; it does not provide a new video downloader.
 
+## Purpose and use cases
+
+Keep image and video analysis routes separate while reusing Hermes' native video processing and safety helpers. Use an explicitly authorized model and tool-override permission rather than a parallel download pipeline.
+
+Typical use cases:
+
+- Analyze an approved video clip with a video-capable model.
+- Keep the existing image-vision model while selecting a different model for video.
+- Ask targeted questions about visual activity in an authorized video input.
+
 ## Install
 
     hermes plugins install isyuricunha/hermes-video-analyze --enable
