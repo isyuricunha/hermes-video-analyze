@@ -29,3 +29,7 @@ The bundled skill video-analyze:analyzing-video is available through skill_view.
 ## License
 
 AGPL-3.0-only.
+
+### Hermes 1.0 compatibility
+
+The built-in video handler still uses the vision provider lane. Keep this dedicated video route when image and video providers differ. The isolated Plugin Doctor deliberately does not load operator override grants; the native compatibility suite verifies both denied and explicitly granted registration. No provider inference is required by those tests.
