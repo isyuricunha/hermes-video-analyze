@@ -14,9 +14,9 @@ Typical use cases:
 
 ## Install
 
-    hermes plugins install isyuricunha/hermes-video-analyze --enable
+    hermes plugins install isyuricunha/hermes-video-analyze --no-enable
 
-Requires a compatible Hermes build exposing the native vision_tools helpers and auxiliary task API. Configure the dedicated video model and explicitly permit the built-in tool override:
+Requires Hermes Agent 1.0.0 or a compatible later 1.x release exposing the native vision_tools helpers and auxiliary task API. Configure the dedicated video model and explicitly permit the built-in tool override:
 
     auxiliary:
       video:
@@ -28,7 +28,11 @@ Requires a compatible Hermes build exposing the native vision_tools helpers and 
         video-analyze:
           allow_tool_override: true
 
-Replace auto and the empty model with an authorized configured video-capable route. Enable the video toolset through native Hermes settings. This override is intentional; do not grant unrelated plugins override permission. Provider/model capabilities and pricing must be verified by the operator. Without compatible host helpers, the plugin leaves the built-in tool untouched.
+Replace auto and the empty model with an authorized configured video-capable route. After reviewing and explicitly granting the override, enable the plugin:
+
+    hermes plugins enable video-analyze --allow-tool-override
+
+Enable the video toolset through native Hermes settings. This override is intentional; do not grant unrelated plugins override permission. Provider/model capabilities and pricing must be verified by the operator. Without compatible host helpers, the plugin leaves the built-in tool untouched.
 
 ## Usage and boundaries
 
@@ -42,7 +46,7 @@ AGPL-3.0-only.
 
 ### Hermes 1.0 compatibility
 
-The built-in video handler still uses the vision provider lane. Keep this dedicated video route when image and video providers differ. The isolated Plugin Doctor deliberately does not load operator override grants; the native compatibility suite verifies both denied and explicitly granted registration. No provider inference is required by those tests.
+In Hermes 1.0.3, the built-in video handler still invokes the vision auxiliary lane. Keep this dedicated video route when image and video providers differ. The isolated Plugin Doctor deliberately does not load operator override grants; the native compatibility suite verifies both denied and explicitly granted registration. No provider inference is required by those tests.
 
 ## Release automation
 
