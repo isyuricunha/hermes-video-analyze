@@ -43,3 +43,11 @@ AGPL-3.0-only.
 ### Hermes 1.0 compatibility
 
 The built-in video handler still uses the vision provider lane. Keep this dedicated video route when image and video providers differ. The isolated Plugin Doctor deliberately does not load operator override grants; the native compatibility suite verifies both denied and explicitly granted registration. No provider inference is required by those tests.
+
+## Release automation
+
+After the test jobs pass on `main`, the workflow runs `@semantic-release/core` with locked dependencies under `release/`. Conventional Commits determine the next stable version. A release updates the version stamps and changelog, then verifies the Git tag and GitHub release. CI and documentation changes alone do not require a version bump.
+
+Run `node --test release/manifest.test.mjs` from the checkout root with Node.js 26 to check version handling without publishing. After a release, fast-forward a clean development checkout with `git pull --ff-only`. Update the installed plugin separately with `hermes plugins update video-analyze`.
+
+If publication stops after a version commit, compare the tested commit, changelog, tag, Git notes and GitHub release before retrying. Restore only missing artifacts from the verified release commit. Never move a published tag.
